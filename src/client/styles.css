@@ -1,0 +1,11 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/*
+ * The graal design system, as Tranibor's console and artifacts use it: Tailwind, the fonts, the preset
+ * (the `--g-*` roles as utilities), the base styles, then the components' sources for Tailwind to scan.
+ * Colours come from the theme only: write `bg-surface-1`, `text-muted-foreground`, never a hex value.
+ */
+@import "tailwindcss";
+@import "@graalsystems/fonts/fonts.css";
+@import "@graalsystems/tailwind/preset.css";
+@import "@graalsystems/tailwind/base.css";
+@import "@graalsystems/react/styles.css";

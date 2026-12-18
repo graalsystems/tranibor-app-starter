@@ -1,0 +1,48 @@
+# The deployment of the application. It holds no secret: `existingSecret` names a Secret the platform that
+# runs the application creates, with SESSION_SECRET and, for a confidential client, OIDC_CLIENT_SECRET.
+
+image:
+  # Where your CI pushes the image built from the Dockerfile.
+  repository: ghcr.io/example/app
+  # Empty: the chart's appVersion.
+  tag: ""
+  pullPolicy: IfNotPresent
+
+# The address people open: the sign-in's redirect is built from it (`<appUrl>/auth/callback`).
+appUrl: https://app.example.org
+
+# Sign-in through any OpenID Connect issuer: none is hard-coded.
+oidc:
+  issuer: https://id.example.org/realms/example
+  clientId: app
+  scopes: openid profile email
+
+# Required: the name of the Secret holding SESSION_SECRET (and OIDC_CLIENT_SECRET if the client has one).
+existingSecret: ""
+
+# SQLite lives on this volume, so the application runs ONE replica (see README.md, "Data").
+persistence:
+  size: 1Gi
+  storageClass: ""
+
+service:
+  port: 80
+
+ingress:
+  enabled: false
+  className: ""
+  annotations: {}
+  # The host of `appUrl`.
+  host: app.example.org
+  tlsSecretName: ""
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 128Mi
+  limits:
+    memory: 256Mi
+
+podAnnotations: {}
+nodeSelector: {}
+tolerations: []
